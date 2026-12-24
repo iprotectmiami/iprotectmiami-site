@@ -60,6 +60,13 @@ section{padding-block:clamp(72px,10vw,128px)}
 .icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line-2);background:transparent;cursor:pointer}
 .icon-btn svg{width:18px;height:18px}
 .icon-btn[aria-pressed="false"] .on,.icon-btn[aria-pressed="true"] .off{display:none}
+.cmenu{position:relative}
+.cmenu-panel{position:absolute;right:0;top:calc(100% + 12px);min-width:260px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:12px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.cmenu-panel a{display:block;padding:.8em 1em;border-radius:8px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--fg)}
+.cmenu-panel a:hover,.cmenu-panel a:focus-visible{background:var(--bg-3)}
+.cmenu-panel a.first{background:var(--blue);color:#fff}
+.cmenu-panel a.first:hover{background:#3b82f6}
+#contact-form{scroll-margin-top:90px}
 .call-pill{font-size:.85rem;padding:.55em 1em}
 @media (max-width:860px){.nav{display:none}.top-actions{margin-left:auto}}
 @media (max-width:420px){.call-pill .num{display:none}}
@@ -345,7 +352,15 @@ body.intro-on .top .logo{opacity:0}
         <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="m16 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>
-      <a class="btn btn-primary call-pill" href="tel:+13057949710"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l2 4.6-2.2 1.6a12 12 0 0 0 6 6l1.6-2.2L21 15l-.5 2.4A3 3 0 0 1 17.6 20 14.6 14.6 0 0 1 4 6.4a3 3 0 0 1 2.6-2.9z" fill="currentColor"/></svg><span class="num">(305) 794-9710</span><span class="sr">Call</span></a>
+      <div class="cmenu" id="cmenu">
+        <button class="btn btn-primary call-pill" id="cmenu-btn" type="button" aria-expanded="false" aria-controls="cmenu-panel" aria-haspopup="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Contact</span></button>
+        <div class="cmenu-panel" id="cmenu-panel" hidden>
+          <a href="#contact-form" id="cmenu-form" class="first">Contact form</a>
+          <a href="tel:+13057949710">Call (305) 794-9710</a>
+          <a href="tel:+13058966856">Call John (305) 896-6856</a>
+          <a href="mailto:iprotectmiami@gmail.com">Email iprotectmiami@gmail.com</a>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -584,7 +599,7 @@ body.intro-on .top .logo{opacity:0}
       <p class="muted contact-alt">Prefer to talk to John directly? <a href="tel:+13058966856">(305) 896-6856</a><br>Or email <a href="mailto:iprotectmiami@gmail.com">iprotectmiami@gmail.com</a> &nbsp;·&nbsp; <a href="https://instagram.com/iprotectmiami" target="_blank" rel="noopener">Instagram @iprotectmiami</a></p>
     </div>
     <form class="cform" id="contact-form" action="https://formsubmit.co/iprotectmiami@gmail.com" method="POST">
-      <h3>Send us a message</h3>
+      <h3>Contact form</h3>
       <label>Name<input type="text" name="name" autocomplete="name" required></label>
       <label>Phone or email<input type="text" name="contact" autocomplete="off" required placeholder="So we can reply"></label>
       <label>What would you like protected?<textarea name="message" rows="4" required placeholder="Countertop or island, stone type, rough size, your building or neighborhood"></textarea></label>
@@ -983,6 +998,22 @@ const Lab = (() => {
 (function(){
   var c=document.getElementById('contact'); if(!c||!('IntersectionObserver' in window)) return;
   new IntersectionObserver(function(en){ document.body.classList.toggle('in-contact', en[0].isIntersecting); },{threshold:0.15}).observe(c);
+})();
+
+(function(){
+  var btn=document.getElementById('cmenu-btn'), panel=document.getElementById('cmenu-panel'), form=document.getElementById('cmenu-form');
+  if(!btn||!panel) return;
+  function set(open){ panel.hidden=!open; btn.setAttribute('aria-expanded',open?'true':'false'); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); set(panel.hidden); });
+  document.addEventListener('click',function(e){ if(!panel.hidden && !panel.contains(e.target)) set(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
+  panel.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); });
+  form.addEventListener('click',function(e){
+    e.preventDefault();
+    var f=document.getElementById('contact-form'); if(!f) return;
+    f.scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){ var n=f.querySelector('input[name=name]'); if(n) n.focus({preventScroll:true}); },600);
+  });
 })();
 </script>
 
