@@ -220,6 +220,8 @@ section{padding-block:clamp(72px,10vw,128px)}
 .cform input:focus,.cform textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
 .cform .btn{justify-content:center}
 @media (max-width:820px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+.contact .phone{font-size:clamp(2rem,4.2vw,3rem);white-space:nowrap}
+body.in-contact .pip,body.in-contact .pip-pill{display:none!important}
 .contact .cta-row{margin-top:26px}
 .hint{font-size:.85rem;color:var(--fg-3);min-height:1.4em}
 @media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
@@ -976,6 +978,11 @@ const Lab = (() => {
       .catch(function(){ m.textContent='That did not send. Please call (305) 794-9710 or email iprotectmiami@gmail.com.'; })
       .then(function(){ b.disabled=false });
   });
+})();
+
+(function(){
+  var c=document.getElementById('contact'); if(!c||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(en){ document.body.classList.toggle('in-contact', en[0].isIntersecting); },{threshold:0.15}).observe(c);
 })();
 </script>
 
