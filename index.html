@@ -755,6 +755,7 @@ $('#replay-intro').addEventListener('click', replayIntro);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (introOpen && intro.classList.contains('play')) exitIntro(); else if (!$('#lightbox').hidden) closeFilm(); } });
 document.body.classList.add('intro-on');
 document.body.style.overflow = 'hidden';
+if (/[?&]sent=1/.test(location.search)) { intro.hidden = true; document.body.classList.remove('intro-on'); document.body.style.overflow = ''; introOpen = false; try { PIP.show(); Lab.kick(); } catch (e) {} }
 
 /* ---------------- film lightbox ---------------- */
 const lb = $('#lightbox'), fv = $('#film-video');
