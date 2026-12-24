@@ -224,6 +224,8 @@ section{padding-block:clamp(72px,10vw,128px)}
 .cform h3{font-size:1.15rem;margin:0 0 2px}
 .cform label{display:grid;gap:6px;font-size:.85rem;color:var(--fg-2);font-weight:600}
 .cform input[type=text],.cform textarea{font:inherit;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:.75em .9em;width:100%;box-sizing:border-box}
+.cform select{font:inherit;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:.75em .9em;width:100%;box-sizing:border-box;appearance:auto}
+.cform select:focus{outline:2px solid var(--blue);outline-offset:1px}
 .cform input:focus,.cform textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
 .cform .btn{justify-content:center}
 @media (max-width:820px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
@@ -602,7 +604,19 @@ body.intro-on .top .logo{opacity:0}
       <h3>Contact form</h3>
       <label>Name<input type="text" name="name" autocomplete="name" required></label>
       <label>Phone or email<input type="text" name="contact" autocomplete="off" required placeholder="So we can reply"></label>
-      <label>What would you like protected?<textarea name="message" rows="4" required placeholder="Countertop or island, stone type, rough size, your building or neighborhood"></textarea></label>
+      <label>What kind of stone do you have?
+        <select name="stone_type" required>
+          <option value="" selected disabled>Choose one</option>
+          <option>Marble</option>
+          <option>Granite</option>
+          <option>Quartzite</option>
+          <option>Quartz</option>
+          <option>Porcelain</option>
+          <option>Not sure</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>What are you looking for?<textarea name="message" rows="4" required placeholder="Countertop, island, backsplash... roughly how big, and your building or neighborhood"></textarea></label>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <input type="hidden" name="_subject" value="New iProtect Miami website message">
       <input type="hidden" name="_template" value="table">
