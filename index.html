@@ -600,7 +600,7 @@ body.intro-on .top .logo{opacity:0}
       <p class="hint" id="copy-hint" aria-live="polite"></p>
       <p class="muted contact-alt">Prefer to talk to John directly? <a href="tel:+13058966856">(305) 896-6856</a><br>Or email <a href="mailto:iprotectmiami@gmail.com">iprotectmiami@gmail.com</a> &nbsp;·&nbsp; <a href="https://instagram.com/iprotectmiami" target="_blank" rel="noopener">Instagram @iprotectmiami</a></p>
     </div>
-    <form class="cform" id="contact-form" action="https://formsubmit.co/iprotectmiami@gmail.com" method="POST">
+    <form class="cform" id="contact-form" action="https://formsubmit.co/3021ab8db9e78000859fde1750da398d" method="POST">
       <h3>Contact form</h3>
       <label>Name<input type="text" name="name" autocomplete="name" required></label>
       <label>Phone or email<input type="text" name="contact" autocomplete="off" required placeholder="So we can reply"></label>
@@ -620,6 +620,7 @@ body.intro-on .top .logo{opacity:0}
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <input type="hidden" name="_subject" value="New iProtect Miami website message">
       <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://iprotectmiami.com/?sent=1#contact-form">
       <input type="hidden" name="_captcha" value="false">
       <button class="btn btn-primary" type="submit" id="cform-btn">Send message</button>
       <p class="hint" id="cform-msg" aria-live="polite"></p>
@@ -993,21 +994,7 @@ const Lab = (() => {
 })();
 })();
 
-(function(){
-  var f=document.getElementById('contact-form'); if(!f) return;
-  var b=document.getElementById('cform-btn'), m=document.getElementById('cform-msg');
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(f.elements._honey.value) return;
-    b.disabled=true; m.textContent='Sending...';
-    var d={}; new FormData(f).forEach(function(v,k){d[k]=v});
-    fetch('https://formsubmit.co/ajax/iprotectmiami@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
-      .then(function(r){return r.json()})
-      .then(function(j){ if(j.success===true||j.success==='true'){ f.reset(); m.textContent='Thanks. We got your message and will reply soon.'; } else { throw 0 } })
-      .catch(function(){ m.textContent='That did not send. Please call (305) 794-9710 or email iprotectmiami@gmail.com.'; })
-      .then(function(){ b.disabled=false });
-  });
-})();
+
 
 (function(){
   var c=document.getElementById('contact'); if(!c||!('IntersectionObserver' in window)) return;
@@ -1028,6 +1015,12 @@ const Lab = (() => {
     f.scrollIntoView({behavior:'smooth',block:'start'});
     setTimeout(function(){ var n=f.querySelector('input[name=name]'); if(n) n.focus({preventScroll:true}); },600);
   });
+})();
+
+(function(){
+  if(!/[?&]sent=1/.test(location.search)) return;
+  var m=document.getElementById('cform-msg'); if(m) m.textContent='Thanks. We got your message and will reply soon.';
+  var f=document.getElementById('contact-form'); if(f) setTimeout(function(){ f.scrollIntoView({block:'center'}); },400);
 })();
 </script>
 
