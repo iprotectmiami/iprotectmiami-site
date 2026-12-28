@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>iProtect Automotive | PPF, Ceramic Tint, Wraps and Coatings in Miami</title>
-<meta name="description" content="Paint protection film, ceramic window tint, vinyl wraps, paint correction and ceramic coatings in Miami. The automotive division of iProtect Surface Protection.">
+<meta name="description" content="Paint protection film, ceramic window tint, vinyl wraps, paint correction, ceramic coatings and headlight restoration in Miami. The automotive division of iProtect Surface Protection.">
 <link rel="canonical" href="https://iprotectmiami.com/auto/">
 <meta name="theme-color" content="#0b0d10">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="iProtect Surface Protection">
 <meta property="og:title" content="iProtect Automotive, Miami">
-<meta property="og:description" content="Paint protection film, ceramic tint, wraps, paint correction and ceramic coatings.">
+<meta property="og:description" content="Paint protection film, ceramic tint, wraps, paint correction, ceramic coatings and headlight restoration.">
 <meta property="og:url" content="https://iprotectmiami.com/auto/">
 <meta property="og:image" content="https://iprotectmiami.com/auto/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -81,15 +81,15 @@ section{padding-block:clamp(72px,10vw,128px)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center;position:relative}
 .hero-copy{display:grid;gap:26px;min-width:0}
 .frame{position:relative;margin:0;border-radius:22px;overflow:hidden;background:var(--bg-3);box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
-.frame img{width:100%;height:100%;object-fit:cover}
+.frame :is(img,video){width:100%;height:100%;object-fit:cover;display:block}
 .frame::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
-.hero .frame{aspect-ratio:9/10}
+.hero .frame{aspect-ratio:9/16;width:min(100%,430px);justify-self:end}
 .tag{position:absolute;left:14px;bottom:14px;font-size:.86rem;font-weight:600;background:rgba(8,10,13,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:.4em .75em;border-radius:7px}
 .specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin:10px 0 0}
 .specs div{padding:16px 16px 0 0;display:grid;gap:4px;align-content:start}
 .specs dt{font-size:.86rem;color:var(--fg-3)}
 .specs dd{margin:0;font-size:.98rem}
-@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.specs{grid-template-columns:1fr}.specs div{padding:12px 0 0;grid-template-columns:7em 1fr;gap:10px}}
+@media (max-width:860px){.hero .frame{justify-self:start;width:min(100%,360px)}.hero-grid{grid-template-columns:1fr}.specs{grid-template-columns:1fr}.specs div{padding:12px 0 0;grid-template-columns:7em 1fr;gap:10px}}
 
 /* services */
 .svc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -101,6 +101,14 @@ section{padding-block:clamp(72px,10vw,128px)}
 .svc-list .for{color:var(--fg);font-size:.98rem}
 .svc-list .for b{font-weight:600;color:var(--blue-2)}
 @media (max-width:860px){.svc{grid-template-columns:1fr}.svc .frame{position:relative;top:0;aspect-ratio:4/3.6}}
+
+/* three-up clips: film install, headlights */
+.clips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.clips li{display:grid;gap:12px;align-content:start}
+.clips .frame{aspect-ratio:4/5;border-radius:16px;box-shadow:none}
+.clips h3{margin-top:4px}
+.clips p{color:var(--fg-2);font-size:1rem}
+@media (max-width:760px){.clips{grid-template-columns:1fr;gap:30px}.clips .frame{aspect-ratio:1/1}}
 
 /* coverage map */
 .cover{background:radial-gradient(120% 70% at 30% 0%,#1a2130 0%,var(--bg) 60%);border-block:1px solid var(--line)}
@@ -136,7 +144,10 @@ section{padding-block:clamp(72px,10vw,128px)}
 .work-grid .frame{aspect-ratio:16/10;border-radius:16px;box-shadow:none}
 .work-grid img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .work-grid .frame:hover img{transform:scale(1.03)}
-@media (max-width:640px){.work-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .work-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);-webkit-overflow-scrolling:touch}
+  .work-grid .frame{flex:0 0 86%;scroll-snap-align:start}
+}
 
 /* partners */
 .partners{border-top:1px solid var(--line)}
@@ -192,6 +203,7 @@ footer img{height:28px;width:auto;opacity:.9}
     <nav class="nav" aria-label="Sections">
       <a href="#services">Services</a>
       <a href="#coverage">Film coverage</a>
+      <a href="#headlights">Headlights</a>
       <a href="#work">Work</a>
       <a href="#partners">Wholesale</a>
       <a href="#faq">FAQ</a>
@@ -216,7 +228,7 @@ footer img{height:28px;width:auto;opacity:.9}
     <div class="hero-copy">
       <p class="eyebrow rise">iProtect Automotive · Miami</p>
       <h1 class="rise d1">Miami roads are hard on <em>paint.</em></h1>
-      <p class="lead rise d2">We install clear paint protection film, ceramic window tint and vinyl wraps, and we correct and coat the paint itself.</p>
+      <p class="lead rise d2">We install clear paint protection film, ceramic window tint and vinyl wraps. We also polish and coat paint, and bring cloudy headlights back to clear.</p>
       <div class="cta-row rise d3">
         <a class="btn btn-primary" href="#contact-form">Get a quote</a>
         <a class="btn" href="#coverage">See what film covers</a>
@@ -227,7 +239,7 @@ footer img{height:28px;width:auto;opacity:.9}
         <div><dt>Quotes</dt><dd>Call, text or use the form</dd></div>
       </dl>
     </div>
-    <figure class="frame"><img src="hero.jpg" alt="White Ferrari SF90 on a paved drive with palm trees and Miami towers behind it" width="1080" height="1200" fetchpriority="high"><figcaption class="tag">Ferrari SF90</figcaption></figure>
+    <div class="frame"><video id="hero-video" src="hero_loop.mp4" poster="hero_loop.jpg" autoplay muted loop playsinline preload="auto" aria-label="Protection film going onto an orange McLaren and a black Porsche, then a white car being machine polished"></video><span class="tag">Filmed on the job</span></div>
   </div>
 </section>
 
@@ -239,15 +251,30 @@ footer img{height:28px;width:auto;opacity:.9}
       <p class="lead">Each of these solves a different problem. Tell us which one you have and we'll tell you what it needs, and what it doesn't.</p>
     </div>
     <div class="svc">
-      <figure class="frame"><img src="paint.jpg" alt="Front of a black McLaren 720S with building reflections in the paint" width="960" height="1200" loading="lazy"><figcaption class="tag">McLaren 720S</figcaption></figure>
+      <figure class="frame"><video data-src="polish.mp4" poster="polish.jpg" muted loop playsinline preload="none" aria-label="Machine polishing a white fender"></video><figcaption class="tag">Paint correction</figcaption></figure>
       <div class="svc-list">
         <article><h3>Paint protection film (PPF)</h3><p>A clear film over the paint. It helps take the rock chips, road rash and light scratches so your clear coat doesn't have to.</p><p class="for"><b>Good for</b> highway miles, new cars, low front ends</p></article>
         <article><h3>Ceramic window tint</h3><p>Window film that cuts heat and glare. Ceramic films don't rely on metal layers, so they're made to stay clear of phone and GPS signals.</p><p class="for"><b>Good for</b> cars parked in the sun, long commutes</p></article>
         <article><h3>Vinyl wraps</h3><p>A new color or finish in vinyl, with the factory paint still underneath.</p><p class="for"><b>Good for</b> full color changes, roofs, trim and accents</p></article>
         <article><h3>Paint correction</h3><p>Machine polishing that removes swirl marks, light scratches and oxidation. Film and coatings lock in whatever is under them, so this comes first when the paint needs it.</p><p class="for"><b>Good for</b> swirls, dull paint, prep before film or coating</p></article>
         <article><h3>Ceramic coating</h3><p>A thin, hard layer that bonds to the paint. It adds gloss, sheds water and makes washing easier. It won't stop rock chips. That's what film is for.</p><p class="for"><b>Good for</b> easier washing, deeper gloss</p></article>
+        <article><h3>Headlight restoration</h3><p>We sand off the hazy, yellowed surface and bring the lens back to clear, so you don't have to replace the whole headlight.</p><p class="for"><b>Good for</b> cloudy or yellow lenses, dim night driving</p></article>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="install" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Film installation</p>
+      <h2>Laid, squeegeed and trimmed <em>by hand.</em></h2>
+    </div>
+    <ol class="clips">
+      <li><div class="frame"><video style="object-position:50% 8%" data-src="film_lay.mp4" poster="film_lay.jpg" muted loop playsinline preload="none" aria-label="Clear film being smoothed over a white hood"></video></div><h3>Lay it down</h3><p>The sheet goes on wet, so it can slide into position before it sets.</p></li>
+      <li><div class="frame"><video data-src="film_squeegee.mp4" poster="film_squeegee.jpg" muted loop playsinline preload="none" aria-label="Squeegee pushing water out from under film on a black Porsche bumper"></video></div><h3>Push the water out</h3><p>A squeegee works water and air out from under the film until it's flat on the paint.</p></li>
+      <li><div class="frame"><video data-src="film_trim.mp4" poster="film_trim.jpg" muted loop playsinline preload="none" aria-label="Trimming film along the edge of a headlight"></video></div><h3>Trim the edges</h3><p>The film is cut to follow the panel gaps and the lines of the car.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -307,20 +334,37 @@ footer img{height:28px;width:auto;opacity:.9}
   </div>
 </section>
 
-<section id="work">
+<section id="headlights">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Headlights</p>
+      <h2>Cloudy lens, <em>cleared.</em></h2>
+      <p class="lead">Sun and road grit haze the outside of the lens. That layer can come off.</p>
+    </div>
+    <ol class="clips">
+      <li><div class="frame"><video data-src="light_sand.mp4" poster="light_sand.jpg" muted loop playsinline preload="none" aria-label="Sanding a taped-off Porsche headlight"></video></div><h3>Sand</h3><p>We tape off the paint and sand the lens. It looks worse at this stage, and that's normal.</p></li>
+      <li><div class="frame"><video data-src="light_clear.mp4" poster="light_clear.jpg" muted loop playsinline preload="none" aria-label="A clear Porsche headlight with sharp reflections in the lens"></video></div><h3>Clear</h3><p>The lens is refined and finished until you can see straight into it again.</p></li>
+      <li><div class="frame"><video data-src="light_film.mp4" poster="light_film.jpg" muted loop playsinline preload="none" aria-label="Clear film being pressed onto a headlight"></video></div><h3>Protect</h3><p>Clear film over the lens is an option. It takes the next round of sun and grit.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="work" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Work</p>
-      <h2>Cars Renzo has <em>worked on.</em></h2>
-      <p class="lead">These are his own photos. Nothing here is stock.</p>
+      <h2>Cars we've <em>worked on.</em></h2>
+      <p class="lead">Real cars and our own photos. Nothing here is stock.</p>
     </div>
-    <div class="work-grid">
+    <div class="work-grid" tabindex="0" role="group" aria-label="Photos of cars">
+      <figure class="frame"><img src="w_911.jpg" alt="White Porsche 911 Carrera from behind, in the shop" width="1200" height="750" loading="lazy"><figcaption class="tag">Porsche 911 Carrera</figcaption></figure>
+      <figure class="frame"><img src="w_caliper.jpg" alt="Bright red Ferrari brake caliper on a carbon ceramic disc" width="1200" height="750" loading="lazy"><figcaption class="tag">Ferrari brake caliper</figcaption></figure>
       <figure class="frame"><img src="w_570.jpg" alt="Lavender-blue McLaren in a parking lot" width="1200" height="750" loading="lazy"><figcaption class="tag">McLaren 570</figcaption></figure>
+      <figure class="frame"><img src="w_sf90.jpg" alt="White Ferrari SF90 on a paved drive" width="1200" height="750" loading="lazy"><figcaption class="tag">Ferrari SF90</figcaption></figure>
       <figure class="frame"><img src="w_r8.jpg" alt="White Audi R8 with water on the bodywork at dusk" width="1200" height="750" loading="lazy"><figcaption class="tag">Audi R8</figcaption></figure>
       <figure class="frame"><img src="w_aston.jpg" alt="Grey Aston Martin DB11 parked beside a blue Ferrari Portofino" width="1200" height="750" loading="lazy"><figcaption class="tag">Aston Martin DB11, Ferrari Portofino</figcaption></figure>
       <figure class="frame"><img src="w_720s.jpg" alt="Black McLaren 720S with palm trees reflected in the paint" width="1200" height="750" loading="lazy"><figcaption class="tag">McLaren 720S</figcaption></figure>
       <figure class="frame"><img src="w_c8.jpg" alt="White Chevrolet Corvette with a dark hood stripe" width="1200" height="750" loading="lazy"><figcaption class="tag">Corvette C8</figcaption></figure>
-      <figure class="frame"><img src="w_amg.jpg" alt="Dark blue Mercedes-AMG coupe under a cloudy sky" width="1200" height="750" loading="lazy"><figcaption class="tag">Mercedes-AMG coupe</figcaption></figure>
     </div>
   </div>
 </section>
@@ -330,7 +374,7 @@ footer img{height:28px;width:auto;opacity:.9}
     <div class="sec-head">
       <p class="eyebrow">Wholesale</p>
       <h2>For dealers, shops and <em>fleets.</em></h2>
-      <p class="lead">Send us film, tint, wrap, correction and coating work. Tell us what you need and roughly how many vehicles a month, and we'll reply with trade pricing.</p>
+      <p class="lead">Send us film, tint, wrap, correction, coating and headlight work. Tell us what you need and roughly how many vehicles a month, and we'll reply with trade pricing.</p>
     </div>
     <div class="p-grid">
       <div class="p-card"><h3>Dealerships</h3><p>Prep and protect cars before delivery, or add film and tint as an option at the sale.</p></div>
@@ -386,7 +430,7 @@ footer img{height:28px;width:auto;opacity:.9}
           <option data-trade>Another business (wholesale)</option>
         </select>
       </label>
-      <label id="l-car">Vehicle<input type="text" name="vehicle" required placeholder="Year, make, model and color"></label>
+      <label id="l-car">Vehicle<input type="text" name="vehicle" required placeholder="Year, make, model, color"></label>
       <label id="l-vol" hidden>Vehicles per month<input type="text" name="vehicles_per_month" disabled placeholder="A rough number is fine"></label>
       <label>Service
         <select name="service" required>
@@ -396,6 +440,7 @@ footer img{height:28px;width:auto;opacity:.9}
           <option>Vinyl wrap</option>
           <option>Paint correction</option>
           <option>Ceramic coating</option>
+          <option>Headlight restoration</option>
           <option>More than one</option>
           <option>Not sure yet</option>
         </select>
@@ -460,6 +505,18 @@ opts.forEach((o, i) => {
   });
 });
 level('front');
+
+/* clips load and play only while on screen */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (!e.isIntersecting) { v.pause(); return; }
+  if (reduced) return;
+  if (!v.src) v.src = v.dataset.src;
+  v.play().catch(() => {});
+}), { rootMargin: '160px 0px' });
+$$('video[data-src]').forEach(v => io.observe(v));
+if (reduced) { const h = $('#hero-video'); h.removeAttribute('autoplay'); h.pause(); }
 
 /* form: wholesale asks for volume instead of a vehicle */
 const type = $('#f-type');
