@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>iProtect Automotive | PPF, Ceramic Tint, Wraps and Coatings in Miami</title>
-<meta name="description" content="Paint protection film, ceramic window tint, vinyl wraps, paint correction, ceramic coatings and headlight restoration in Miami. The automotive division of iProtect Surface Protection.">
+<title>iProtect Automotive | PPF, Coatings and Headlight Restoration in Miami</title>
+<meta name="description" content="Paint protection film, paint correction, ceramic coatings and headlight restoration in Miami. The automotive division of iProtect Surface Protection.">
 <link rel="canonical" href="https://iprotectmiami.com/auto/">
 <meta name="theme-color" content="#0b0d10">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="iProtect Surface Protection">
 <meta property="og:title" content="iProtect Automotive, Miami">
-<meta property="og:description" content="Paint protection film, ceramic tint, wraps, paint correction, ceramic coatings and headlight restoration.">
+<meta property="og:description" content="Paint protection film, paint correction, ceramic coatings and headlight restoration.">
 <meta property="og:url" content="https://iprotectmiami.com/auto/">
 <meta property="og:image" content="https://iprotectmiami.com/auto/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -109,6 +109,16 @@ section{padding-block:clamp(72px,10vw,128px)}
 .clips h3{margin-top:4px}
 .clips p{color:var(--fg-2);font-size:1rem}
 @media (max-width:760px){.clips{grid-template-columns:1fr;gap:30px}.clips .frame{aspect-ratio:1/1}}
+
+.clips.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.clips.four{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.clips.four{grid-template-columns:1fr}}
+
+/* full install feature */
+.feature{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.feature .frame{aspect-ratio:9/16;width:min(100%,400px)}
+.feature .copy{display:grid;gap:18px}
+@media (max-width:860px){.feature{grid-template-columns:1fr}.feature .frame{width:100%;aspect-ratio:9/14;order:2}}
 
 /* coverage map */
 .cover{background:radial-gradient(120% 70% at 30% 0%,#1a2130 0%,var(--bg) 60%);border-block:1px solid var(--line)}
@@ -228,7 +238,7 @@ footer img{height:28px;width:auto;opacity:.9}
     <div class="hero-copy">
       <p class="eyebrow rise">iProtect Automotive · Miami</p>
       <h1 class="rise d1">Miami roads are hard on <em>paint.</em></h1>
-      <p class="lead rise d2">We install clear paint protection film, ceramic window tint and vinyl wraps. We also polish and coat paint, and bring cloudy headlights back to clear.</p>
+      <p class="lead rise d2">We install clear paint protection film, polish and coat paint, and bring cloudy headlights back to clear.</p>
       <div class="cta-row rise d3">
         <a class="btn btn-primary" href="#contact-form">Get a quote</a>
         <a class="btn" href="#coverage">See what film covers</a>
@@ -254,8 +264,6 @@ footer img{height:28px;width:auto;opacity:.9}
       <figure class="frame"><video data-src="polish.mp4" poster="polish.jpg" muted loop playsinline preload="none" aria-label="Machine polishing a white fender"></video><figcaption class="tag">Paint correction</figcaption></figure>
       <div class="svc-list">
         <article><h3>Paint protection film (PPF)</h3><p>A clear film over the paint. It helps take the rock chips, road rash and light scratches so your clear coat doesn't have to.</p><p class="for"><b>Good for</b> highway miles, new cars, low front ends</p></article>
-        <article><h3>Ceramic window tint</h3><p>Window film that cuts heat and glare. Ceramic films don't rely on metal layers, so they're made to stay clear of phone and GPS signals.</p><p class="for"><b>Good for</b> cars parked in the sun, long commutes</p></article>
-        <article><h3>Vinyl wraps</h3><p>A new color or finish in vinyl, with the factory paint still underneath.</p><p class="for"><b>Good for</b> full color changes, roofs, trim and accents</p></article>
         <article><h3>Paint correction</h3><p>Machine polishing that removes swirl marks, light scratches and oxidation. Film and coatings lock in whatever is under them, so this comes first when the paint needs it.</p><p class="for"><b>Good for</b> swirls, dull paint, prep before film or coating</p></article>
         <article><h3>Ceramic coating</h3><p>A thin, hard layer that bonds to the paint. It adds gloss, sheds water and makes washing easier. It won't stop rock chips. That's what film is for.</p><p class="for"><b>Good for</b> easier washing, deeper gloss</p></article>
         <article><h3>Headlight restoration</h3><p>We sand off the hazy, yellowed surface and bring the lens back to clear, so you don't have to replace the whole headlight.</p><p class="for"><b>Good for</b> cloudy or yellow lenses, dim night driving</p></article>
@@ -270,11 +278,23 @@ footer img{height:28px;width:auto;opacity:.9}
       <p class="eyebrow">Film installation</p>
       <h2>Laid, squeegeed and trimmed <em>by hand.</em></h2>
     </div>
-    <ol class="clips">
+    <ol class="clips four">
       <li><div class="frame"><video style="object-position:50% 8%" data-src="film_lay.mp4" poster="film_lay.jpg" muted loop playsinline preload="none" aria-label="Clear film being smoothed over a white hood"></video></div><h3>Lay it down</h3><p>The sheet goes on wet, so it can slide into position before it sets.</p></li>
       <li><div class="frame"><video data-src="film_squeegee.mp4" poster="film_squeegee.jpg" muted loop playsinline preload="none" aria-label="Squeegee pushing water out from under film on a black Porsche bumper"></video></div><h3>Push the water out</h3><p>A squeegee works water and air out from under the film until it's flat on the paint.</p></li>
       <li><div class="frame"><video data-src="film_trim.mp4" poster="film_trim.jpg" muted loop playsinline preload="none" aria-label="Trimming film along the edge of a headlight"></video></div><h3>Trim the edges</h3><p>The film is cut to follow the panel gaps and the lines of the car.</p></li>
+      <li><div class="frame"><video data-src="film_wipe.mp4" poster="film_wipe.jpg" muted loop playsinline preload="none" aria-label="Wiping down a white Audi in the shop, sped up"></video></div><h3>Wipe it down</h3><p>The whole car gets dried and checked over before it leaves.</p></li>
     </ol>
+  </div>
+</section>
+
+<section id="ferrari" style="padding-top:0">
+  <div class="wrap feature">
+    <div class="frame"><video data-src="ferrari.mp4" poster="ferrari.jpg" muted loop playsinline preload="none" aria-label="Protection film being installed on a blue Ferrari SF90, then the finished car"></video><span class="tag">Ferrari SF90</span></div>
+    <div class="copy">
+      <p class="eyebrow">Full install</p>
+      <h2>A Ferrari SF90, <em>panel by panel.</em></h2>
+      <p class="lead">Clear film going over the rear deck, the fenders and around the badge, then the finished car.</p>
+    </div>
   </div>
 </section>
 
@@ -374,10 +394,10 @@ footer img{height:28px;width:auto;opacity:.9}
     <div class="sec-head">
       <p class="eyebrow">Wholesale</p>
       <h2>For dealers, shops and <em>fleets.</em></h2>
-      <p class="lead">Send us film, tint, wrap, correction, coating and headlight work. Tell us what you need and roughly how many vehicles a month, and we'll reply with trade pricing.</p>
+      <p class="lead">Send us film, paint correction, coating and headlight work. Tell us what you need and roughly how many vehicles a month, and we'll reply with trade pricing.</p>
     </div>
     <div class="p-grid">
-      <div class="p-card"><h3>Dealerships</h3><p>Prep and protect cars before delivery, or add film and tint as an option at the sale.</p></div>
+      <div class="p-card"><h3>Dealerships</h3><p>Prep and protect cars before delivery, or add film as an option at the sale.</p></div>
       <div class="p-card"><h3>Body shops and detailers</h3><p>Offer the services you don't do in house.</p></div>
       <div class="p-card"><h3>Rental and exotic fleets</h3><p>Protect the cars that take the most miles and the most drivers.</p></div>
     </div>
@@ -397,8 +417,7 @@ footer img{height:28px;width:auto;opacity:.9}
     <div class="faq">
       <details><summary>Do I need film or a ceramic coating?</summary><p>If you're worried about rock chips and scratches, you need film. If you want gloss and easier washing, a coating does that. Some owners film the front of the car and coat the rest.</p></details>
       <details><summary>Does my paint need correction first?</summary><p>Only if it has swirls, scratches or haze you can see. Film and coatings are clear, so they'll show whatever is underneath. We'll check the paint and tell you.</p></details>
-      <details><summary>How dark can I tint my windows in Florida?</summary><p>The front side windows have to let in at least 28% of visible light. Behind the driver it's at least 15% on most cars, and some SUVs and vans can go down to 6%. There are limits on reflectivity too. We'll go over the legal options for your car before you choose a shade.</p></details>
-      <details><summary>Can film or a wrap come off later?</summary><p>Both are designed to be removed. How cleanly they come off depends on the age of the film and the condition of the paint under it. Tell us if any panels have been repainted.</p></details>
+      <details><summary>Can the film come off later?</summary><p>Yes, it's designed to be removed. How cleanly it comes off depends on the age of the film and the condition of the paint under it. Tell us if any panels have been repainted.</p></details>
       <details><summary>How long will you need the car?</summary><p>It depends on the service and the condition of the car. We'll give you a time estimate with your quote.</p></details>
       <details><summary>Do you only work on exotics?</summary><p>No. We work on everyday cars too.</p></details>
     </div>
@@ -436,8 +455,6 @@ footer img{height:28px;width:auto;opacity:.9}
         <select name="service" required>
           <option value="" selected disabled>Choose one</option>
           <option>Paint protection film (PPF)</option>
-          <option>Ceramic window tint</option>
-          <option>Vinyl wrap</option>
           <option>Paint correction</option>
           <option>Ceramic coating</option>
           <option>Headlight restoration</option>
