@@ -178,6 +178,13 @@ section{padding-block:clamp(72px,10vw,128px)}
 .finish-copy dl{margin:0;display:grid;gap:22px}
 .finish-copy dt{font-family:var(--display);font-stretch:118%;font-weight:700;font-size:1.05rem;margin-bottom:4px}
 .finish-copy dd{margin:0;color:var(--fg-2);font-size:.95rem}
+.finish-satin-photo{margin:0;min-width:0;border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px}
+.finish-satin-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.finish-satin-photo figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:.8rem;color:var(--fg-2)}
+.finish-satin-photo figcaption strong{color:var(--fg);font-weight:700}
+@media (min-width:861px){.finish-grid{align-items:start}.finish-copy{gap:20px}}
+@media (max-width:860px){.finish-satin-photo{padding-top:16px}.finish-satin-photo img{max-width:640px}}
+
 @media (max-width:860px){.finish-grid{grid-template-columns:1fr}}
 
 /* benefits */
@@ -317,10 +324,103 @@ body.intro-on .top .logo{opacity:0}
   @keyframes rise{from{transform:translateY(14px);opacity:.001}to{transform:none;opacity:1}}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* iProtect Stone: unified Auto / Marine / Home design */
+.intro[hidden]{display:none!important}
+:root{--bg:#142432;--bg-2:#1c2f3e;--bg-3:#294151;--line:#344957;--line-2:#405665;--fg:#f2f3ee;--fg-2:#c0ced6;--fg-3:#a6b6c0;--stone:#f0ebe1;--gutter:clamp(22px,5vw,64px);--col:1380px}
+html{scroll-padding-top:88px}
+body{margin:0;background:var(--bg)}
+.top{background:#142432;border-color:#425563;backdrop-filter:none}
+.top .wrap{height:72px;gap:18px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex-shrink:0}
+.brand span{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:#c0ced6;border-left:1px solid #4a6070;padding-left:14px;font-weight:650;white-space:nowrap}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;font-weight:660;color:inherit}
+.eyebrow::before{width:18px;height:1px;border-radius:0;box-shadow:none;background:#2a74f0}
+h1,h2,h3{font-stretch:100%;font-weight:650;letter-spacing:-.035em}
+h2{font-size:clamp(2.05rem,4.4vw,3.75rem)}
+section{padding-block:clamp(56px,7.5vw,112px)}
+.btn,.cform,.cform input[type=text],.cform textarea,.cform select,.cmenu-panel,.cmenu-panel a{border-radius:3px}
+.btn{font-size:.96rem;min-height:50px;letter-spacing:.01em}
+.btn-primary{background:#2a74f0;border-color:#2a74f0}
+.hero{padding-block:72px 0;background:#142432;overflow:hidden}
+.hero::before{display:none}
+.hero-grid{max-width:none;margin:0;padding:0;gap:0;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:stretch}
+.hero-copy{padding:clamp(44px,6vw,96px) clamp(28px,6vw,100px);align-content:center;gap:22px;max-width:860px;margin-left:auto}
+.hero h1{font-size:clamp(3.15rem,5.6vw,6rem);font-weight:630;line-height:.96;letter-spacing:-.055em}
+.hero h1 em{color:#eef0e9;letter-spacing:-.045em}
+.hero .lead{color:#cad4db;max-width:31em}
+.hero-media{min-width:0;width:100%;justify-self:stretch;display:flex;align-items:stretch;height:clamp(500px,44vw,690px);min-height:0;background:#263c4b}
+.slabframe{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;min-height:0}
+.slabframe video{width:100%;height:100%;object-fit:cover;object-position:50% 54%}
+.specs{border-color:#4a6070;gap:10px}
+.specs dd{font-size:.85rem}.specs dt{font-size:.69rem}
+.division-nav{background:#203644;border-block:1px solid #465963}
+.division-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-block:14px;gap:10px 20px}
+.division-nav span{letter-spacing:.09em;font-size:.78rem;text-transform:uppercase;color:#c0ced6}
+.division-nav .links{display:flex;gap:20px;align-items:center;font-size:.9rem}
+.division-nav .links a{text-decoration:none;color:#c0ced6}.division-nav .links a:hover{color:white}
+.division-nav strong{font-weight:680;color:white}
+.lab{background:#203644;border-color:#465963}
+.lab-controls{top:calc(72px + env(safe-area-inset-top,0px) + 10px);background:rgba(20,36,50,.96)}
+#install,#benefits,#faq{background:#f0f1ed;color:#162a38;--fg:#162a38;--fg-2:#4b5d66;--fg-3:#52676f;--line:#b7c3c5;--line-2:#a5b1b3}
+#install h2 em,#benefits h2 em,#faq h2 em{color:inherit}
+#install .step .clip{border-radius:0;box-shadow:none}
+#install .step .n{color:#2764a8}
+#install .step h3{font-size:1.24rem}
+#install .step{border-top:1px solid #a5b1b3;padding-top:14px}
+#finish,#surfaces,#partners{background:#203644}
+#finish{padding-top:clamp(56px,7.5vw,112px)!important}
+#benefits,#surfaces,#faq{padding-top:clamp(56px,7.5vw,112px)!important}
+#benefits .sealer{color:#203644}
+#surfaces .tiles{gap:20px}
+.project-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:#203644;margin-top:26px;gap:clamp(16px,4vw,56px);padding:clamp(14px,3vw,32px);border:1px solid #46606c}.project-detail img{width:100%;height:100%;max-height:380px;object-fit:cover;aspect-ratio:4/3;display:block}.project-detail h3{font-family:var(--display);font-size:clamp(1.5rem,3vw,2.5rem);margin:10px 0}.project-detail .muted{max-width:32ch}@media(max-width:620px){#surfaces .tiles{gap:12px}.project-detail{grid-template-columns:1fr}.project-detail img{aspect-ratio:16/10}}
+#surfaces .tile,.finish-view,.finish-satin-photo img{border-radius:3px}
+.finish-satin-photo{border-color:#597180}.finish-satin-photo figcaption{color:#c0ced6}
+#partners .p-card{border-radius:3px;background:#203644;border:0;border-top:1px solid #597180;padding:24px 6px 24px 0}
+.contact{background:#142432}
+.contact .cform{border-color:#506876}
+footer{background:#10202b}
+@media(max-width:1100px){.top .nav{display:none}.top-actions{margin-left:auto}}
+@media(max-width:1000px){.hero-copy{padding:54px 32px}.hero h1{font-size:clamp(3rem,6.3vw,4.8rem)}.hero-grid{grid-template-columns:.95fr 1.05fr}}
+@media(max-width:760px){.hero-grid{display:flex;flex-direction:column}.hero-copy{padding:48px var(--gutter) 34px;max-width:100%;margin:0;gap:18px}.hero h1{font-size:clamp(3rem,10.5vw,4.4rem)}.hero-media,.slabframe{min-height:0;height:auto;aspect-ratio:1.33}.slabframe video{object-position:50% 55%}.specs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.specs div{padding:12px 0 0}.hero-grid .tag{left:10px;bottom:10px}.division-nav .links{gap:16px}.brand span{font-size:.65rem;padding-left:8px}.brand{gap:8px}.top .logo{height:30px}.lab-controls{top:calc(72px + env(safe-area-inset-top,0px) + 6px)}}
+@media(max-width:370px){.brand span{display:none}.top .wrap{gap:8px}.hero .specs{grid-template-columns:1fr}.hero h1{font-size:2.85rem}}
+
+
+/* Architectural editorial treatment, coordinated with the Marine division. */
+.hero .cta-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px 26px}
+.hero .hero-secondary{border:0;background:none;box-shadow:none;padding:0;min-height:44px;text-decoration:none;border-radius:0;border-bottom:1px solid #647986;color:#f0f1ed;font-weight:550}
+.hero .hero-secondary:hover{background:none;color:white;border-color:#f0f1ed}
+.hero .film-link{border-bottom:none;gap:8px;color:#b6c3cc}
+.hero .slabframe video{object-position:50% 37%}
+.hero .tag{letter-spacing:.04em;border-radius:0;background:rgba(20,36,50,.86);box-shadow:none}
+.hero .lead{font-size:clamp(1rem,1.4vw,1.14rem);line-height:1.75}
+#surfaces{background:#f0f1ed;color:#162a38;--fg:#162a38;--fg-2:#4b5d66;--fg-3:#52676f;--line:#c1c9c6;--line-2:#a3b1b4}
+#surfaces .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);column-gap:48px;align-items:end;margin-bottom:46px}
+#surfaces .sec-head .eyebrow{grid-column:1/-1;margin-bottom:12px}
+#surfaces .sec-head h2{margin:0;font-size:clamp(2.9rem,6vw,5.5rem);line-height:.95}
+#surfaces .sec-head h2 em{color:#162a38}
+#surfaces .sec-head .lead{margin:0;max-width:43ch;font-size:1.02rem;line-height:1.75;color:#4b5d66}
+#surfaces .tiles{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(23px,3vw,48px) clamp(15px,2.5vw,36px);align-items:start}
+#surfaces .tile{overflow:visible;background:none;border-radius:0;aspect-ratio:auto;display:flex;flex-direction:column}
+#surfaces .tile img{height:auto;width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#dbe0dd;transition:none}
+#surfaces .tile:hover img{transform:none}
+#surfaces .tile figcaption{position:static;display:flex;gap:12px;padding:14px 0 0;color:#162a38;background:none;border-top:1px solid #bbc6c6;margin-top:12px;font:550 .9rem/1.3 var(--display);letter-spacing:.005em}
+#surfaces .project-no{font-size:.72rem;letter-spacing:.12em;color:#657e88}
+#surfaces .project-1{grid-column:span 7}
+#surfaces .project-2{grid-column:span 5;margin-top:clamp(35px,7vw,100px)}
+#surfaces .project-1 img{aspect-ratio:5/4;object-position:50% 36%}
+#surfaces .project-2 img{aspect-ratio:4/5;object-position:center}
+#surfaces .project-3,#surfaces .project-4,#surfaces .project-5,#surfaces .project-6{grid-column:span 3}
+#surfaces .project-detail{background:none;border:0;border-top:1px solid #aab9b9;padding:30px 0 0;margin-top:48px;grid-template-columns:.65fr 1fr;gap:clamp(24px,7vw,100px)}
+#surfaces .project-detail img{aspect-ratio:16/9;max-height:310px;object-position:50% 62%}
+#surfaces .project-detail h3{font-size:clamp(2rem,4vw,3.25rem);font-weight:550}
+#surfaces .project-detail .muted{color:#52676f;max-width:40ch;line-height:1.7}
+@media(max-width:760px){#surfaces .sec-head{grid-template-columns:1fr;gap:16px;margin-bottom:28px}#surfaces .sec-head .eyebrow{margin-bottom:0}#surfaces .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}#surfaces .tile{grid-column:span 1;margin:0}#surfaces .project-1{grid-column:1/-1}#surfaces .project-1 img{aspect-ratio:4/3}#surfaces .project-2 img,#surfaces .project-3 img{aspect-ratio:4/5}#surfaces .project-6{grid-column:1/-1}#surfaces .project-6 img{aspect-ratio:16/10;object-position:50% 60%}#surfaces .tile figcaption{padding-top:10px;gap:8px;font-size:.84rem}#surfaces .project-detail{grid-template-columns:1fr;gap:18px}#surfaces .project-detail img{aspect-ratio:16/10}.hero .cta-row{gap:9px 16px}.hero .film-link{font-size:.83rem}}
+
 </style>
 
 <!-- ============ intro ============ -->
-<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="iProtect intro">
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="iProtect intro" hidden>
   <div class="i-stone"></div>
   <div class="i-stone i-lit"></div>
   <div class="i-glow"></div>
@@ -341,8 +441,9 @@ body.intro-on .top .logo{opacity:0}
 <!-- ============ header ============ -->
 <header class="top">
   <div class="wrap">
-    <a href="#top" aria-label="iProtect home"><img class="logo" src="logo.png" alt="iProtect" width="1000" height="334"></a>
+    <a class="brand" href="#top" aria-label="iProtect Stone, top of page"><img class="logo" src="logo.png" alt="iProtect" width="1000" height="334"><span>Stone</span></a>
     <nav class="nav" aria-label="Sections">
+      <a href="https://auto.iprotectmiami.com/">Auto</a>
       <a href="https://marine.iprotectmiami.com/">Marine</a>
       <a href="#spill-test">Spill test</a>
       <a href="#install">Installation</a>
@@ -363,6 +464,7 @@ body.intro-on .top .logo{opacity:0}
           <a href="tel:+13057949710">Call (305) 794-9710</a>
           <a href="tel:+13058966856">Call John (305) 896-6856</a>
           <a href="mailto:iprotectmiami@gmail.com">Email iprotectmiami@gmail.com</a>
+          <a href="https://auto.iprotectmiami.com/">Auto</a>
           <a href="https://marine.iprotectmiami.com/">Marine</a>
         </div>
       </div>
@@ -375,12 +477,13 @@ body.intro-on .top .logo{opacity:0}
 <section class="hero" data-pip="glide">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow rise">Surface protection specialists · Miami</p>
-      <h1 class="rise d1">Your stone is an <em>investment.</em></h1>
+      <p class="eyebrow rise">iProtect Stone / South Florida</p>
+      <h1 class="rise d1">Stone surface <em>protection.</em></h1>
       <p class="lead rise d2">iProtect installs clear protection film on marble, quartzite, granite and porcelain. It helps guard against scratches, stains and etching, and it's virtually invisible.</p>
       <div class="cta-row rise d3">
-        <a class="btn btn-primary" href="#spill-test">Run the spill test</a>
-        <button class="btn" type="button" data-film>
+        <a class="btn btn-primary" href="#contact-form">Request a quote</a>
+        <a class="btn hero-secondary" href="#surfaces">View our work <span aria-hidden="true">↗</span></a>
+        <button class="btn hero-secondary film-link" type="button" data-film>
           <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
           Watch the film
         </button>
@@ -388,15 +491,37 @@ body.intro-on .top .logo{opacity:0}
       <dl class="specs">
         <div><dt>Finish</dt><dd>Gloss or natural satin</dd></div>
         <div><dt>Edges</dt><dd>Wrapped and tucked</dd></div>
-        <div><dt>Removable</dt><dd>Replace the film, not the stone</dd></div>
+        <div><dt>Service</dt><dd>South Florida · by appointment</dd></div>
       </dl>
     </div>
     <div class="hero-media">
       <div class="slabframe">
-        <video id="hero-video" src="hero_loop.mp4" poster="hero_loop.jpg" autoplay muted loop playsinline preload="auto" aria-label="Slow pan along a finished, film-protected marble island"></video>
-        <span class="tag"><b>Protected island</b> · film installed</span>
+        <video id="hero-video" src="stone-hero-highrise.mp4" poster="stone-hero-highrise.jpg" autoplay muted loop playsinline preload="auto" aria-label="Slow pan across a stone island in a high-rise kitchen"></video>
+        <span class="tag"><b>High-rise kitchen</b> · iProtect project</span>
       </div>
     </div>
+  </div>
+</section>
+
+<div class="division-nav"><div class="wrap"><span>iProtect Surface Protection</span><div class="links"><strong>Home / Stone</strong><a href="https://auto.iprotectmiami.com/">Auto</a><a href="https://marine.iprotectmiami.com/">Marine</a></div></div></div>
+
+<!-- ============ surfaces ============ -->
+<section id="surfaces" data-pip="sheet" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">iProtect / Portfolio</p>
+      <h2>Selected <em>projects.</em></h2>
+      <p class="lead">Stone protection in real South Florida residences.<br>From kitchen islands and waterfalls to dining tables and bar tops.</p>
+    </div>
+    <div class="tiles">
+      <figure class="tile project-1"><img src="project-waterfall.webp" alt="Stone island in a high-rise residence" loading="eager" decoding="async" width="844" height="1500"><figcaption><span class="project-no">01</span><span>High-rise kitchen</span></figcaption></figure>
+      <figure class="tile project-2"><img src="project-dining.webp" alt="Protected stone dining table against a Miami city view" loading="eager" decoding="async" width="1086" height="1448"><figcaption><span class="project-no">02</span><span>Dining table</span></figcaption></figure>
+      <figure class="tile project-3"><img src="project-green-stone.webp" alt="Green veined stone waterfall countertop and brass sink" loading="eager" decoding="async" width="1125" height="1500"><figcaption><span class="project-no">03</span><span>Waterfall island</span></figcaption></figure>
+      <figure class="tile project-4"><img src="t_backsplash.jpg" alt="Backlit red marble bar backsplash" loading="eager" decoding="async" width="720" height="900"><figcaption><span class="project-no">04</span><span>Backlit backsplash</span></figcaption></figure>
+      <figure class="tile project-5"><img src="project-veined-island.webp" alt="Dramatic red-veined stone island during film installation" loading="eager" decoding="async" width="975" height="1300"><figcaption><span class="project-no">05</span><span>Film application</span></figcaption></figure>
+      <figure class="tile project-6"><img src="project-kitchen.webp" alt="Light stone kitchen island and cutout" loading="eager" decoding="async" width="1125" height="1500"><figcaption><span class="project-no">06</span><span>Residential kitchen</span></figcaption></figure>
+    </div>
+    <div class="project-detail"><img src="project-edge-detail.webp" alt="Close-up of the film application on a veined stone edge" loading="lazy" width="975" height="1300" decoding="async"><div><p class="eyebrow">Installation detail</p><h3>Edge detail.</h3><p class="muted">Custom film fitting around edges and corners, wherever the stone and its design permit.</p></div></div>
   </div>
 </section>
 
@@ -473,6 +598,7 @@ body.intro-on .top .logo{opacity:0}
 
 <!-- ============ finishes ============ -->
 <section id="finish" data-pip="gloss" style="padding-top:0">
+  <span id="finishes" aria-hidden="true" style="position:absolute"></span>
   <div class="wrap finish-grid">
     <div class="finish-view" id="finish-view">
       <canvas id="slab-finish" aria-label="Marble slab, left half gloss film, right half natural satin film"></canvas>
@@ -489,6 +615,10 @@ body.intro-on .top .logo{opacity:0}
         <div><dt>Gloss</dt><dd>Adds depth, richness and clarity to polished surfaces. Suited to polished marble, polished quartzite, granite, high-end bar tops and luxury kitchens.</dd></div>
         <div><dt>Natural satin</dt><dd>Keeps the stone's original look with minimal visual change. Suited to honed marble, matte surfaces and contemporary designs.</dd></div>
       </dl>
+      <figure class="finish-satin-photo">
+        <img src="natural-satin-charcoal.webp" alt="Natural satin finish visualization on a honed marble countertop with a soft natural satin sheen and subdued window reflections" width="1448" height="1086" loading="lazy" decoding="async">
+        <figcaption><strong>Natural satin in context</strong><span>Finish visualization</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -512,23 +642,6 @@ body.intro-on .top .logo{opacity:0}
   </div>
 </section>
 
-<!-- ============ surfaces ============ -->
-<section id="surfaces" data-pip="sheet" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Residential and commercial</p>
-      <h2>Where it <em>goes.</em></h2>
-    </div>
-    <div class="tiles">
-      <figure class="tile"><img src="t_island.jpg" alt="Finished marble island in window light" loading="lazy" width="720" height="900"><figcaption>Kitchen islands</figcaption></figure>
-      <figure class="tile"><img src="t_bar.jpg" alt="Rosso Levanto marble bar top pieces" loading="lazy" width="720" height="900"><figcaption>Bar tops</figcaption></figure>
-      <figure class="tile"><img src="t_backsplash.jpg" alt="Backlit red marble backsplash wall" loading="lazy" width="720" height="900"><figcaption>Backsplashes</figcaption></figure>
-      <figure class="tile"><img src="t_edge.jpg" alt="Polished stone edge with film" loading="lazy" width="720" height="900"><figcaption>Edges and waterfalls</figcaption></figure>
-      <figure class="tile"><img src="t_vanity.jpg" alt="Installer fitting film on a coffee bar counter" loading="lazy" width="720" height="900"><figcaption>Vanities and coffee bars</figcaption></figure>
-      <figure class="tile"><img src="t_table.jpg" alt="Stone dining table in a high-rise with city view" loading="lazy" width="720" height="900"><figcaption>Dining tables</figcaption></figure>
-    </div>
-  </div>
-</section>
 
 <!-- ============ film ============ -->
 <section style="padding-top:0" data-pip="tuck">
@@ -711,7 +824,7 @@ $('#sound-btn').addEventListener('click', () => SFX.set(!SFX.on));
 
 /* ---------------- full-screen logo intro ---------------- */
 const intro = $('#intro'), iAudio = $('#i-audio'), iLogo = $('#i-logo'), hdrLogo = $('.top .logo');
-let introOpen = true, exiting = false, iTimers = [];
+let introOpen = false, exiting = false, iTimers = [];
 function startIntro(sound) {
   SFX.set(sound);
   if (reduced) { exitIntro(); return; }
@@ -756,9 +869,8 @@ $('#i-quiet').addEventListener('click', () => startIntro(false));
 $('#i-skip').addEventListener('click', exitIntro);
 $('#replay-intro').addEventListener('click', replayIntro);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (introOpen && intro.classList.contains('play')) exitIntro(); else if (!$('#lightbox').hidden) closeFilm(); } });
-document.body.classList.add('intro-on');
-document.body.style.overflow = 'hidden';
-if (/[?&]sent=1/.test(location.search)) { intro.hidden = true; document.body.classList.remove('intro-on'); document.body.style.overflow = ''; introOpen = false; try { PIP.show(); Lab.kick(); } catch (e) {} }
+// The intro remains available via Replay intro, but visitors land directly on the page.
+intro.hidden = true;
 
 /* ---------------- film lightbox ---------------- */
 const lb = $('#lightbox'), fv = $('#film-video');
@@ -996,6 +1108,7 @@ const Lab = (() => {
   let drift = 0; setInterval(() => { if (!finish || !finishActive || reduced) return; drift += 0.02; if (!fvw.matches(':hover')) finish.setCam(0.5 + 0.38 * Math.sin(drift), 0.42 + 0.18 * Math.cos(drift * 0.7)); }, 50);
   return { kick() { slabs.forEach(s => s.resize()); if (finish) finish.resize(); } };
 })();
+PIP.show();
 })();
 
 
